@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trekking Route Maps</title>
+    <link rel="stylesheet" href='/static/style.css'>
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,600,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        /* Add styles for the map */
+        #map {
+            height: 500px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <section class="sub-header">
+        <nav>
+            <a href="index.html"><img src="/static/images/logo.jpeg"></a>
+            <div class="nav-links" id="navLinks">  
+                <i class="fa fa-close" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="weather.html">WEATHER</a></li>
+                    <li><a href="course.html">ROUTE MAPS</a></li>
+                    <li><a href="blog.html">CHECKLISTS AND EMERGENCY CONTACTS</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>
+        <h1>Route Maps</h1>
+    </section>
+    
+    <!---------- course ----------->
+
+    <section class="course">
+        <h1>Enter Source and Destination</h1>
+        <form id="routeForm">
+            <input type="text" id="start" placeholder="Enter Start Location" required>
+            <input type="text" id="end" placeholder="Enter Destination" required>
+            <button type="submit">Get Directions</button>
+        </form>
+        <div id="map"></div>
+    </section>
+
+    <!-------- footer ---------->
+
+    <section class="footer">
+        <h4>About Us</h4>
+        <div class="icons">
+            <i class="fa fa-facebook"></i>
+            <i class="fa fa-twitter"></i>
+            <i class="fa fa-instagram"></i>
+            <i class="fa fa-linkedin"></i>
+        </div>
+    </section>    
+
+    <!----JavaScript for toggle menu and live map navigation---->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        var navLinks = document.getElementById("navLinks");
+
+        function showMenu() {
+            navLinks.style.right = "0";
+        }
+
+        function hideMenu() {
+            navLinks.style.right = "-200px";
+        }
+
+        // Initialize and display the map
+        let map, routeLayer;
+
+        function initMap() {
+            map = L.map('map').setView([20.5937, 78.9629], 5); // Default to India
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+        }
+
+        // Fetch latitude and longitude for a location
+        async function fetchLatLng(location) {
+            const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(location)}`;
+            const response = await fetch(url);
+            const data = await response.json();
+            if (data && data.length > 0) {
+                return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
+            } else {
+                throw new Error('Location not found');
+            }
+        }
+
+        // Fetch route from OSRM API
+        function fetchRoute(startLatLng, endLatLng) {
+            const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${startLatLng.lng},${startLatLng.lat};${endLatLng.lng},${endLatLng.lat}?overview=full&geometries=geojson`;
+
+            fetch(osrmUrl)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.routes && data.routes.length > 0) {
+                        const route = data.routes[0].geometry;
+
+                        // Remove existing route layer
+                        if (routeLayer) {
+                            map.removeLayer(routeLayer);
+                        }
+
+                        // Add new route layer
+                        routeLayer = L.geoJSON(route, {
+                            style: { color: 'blue', weight: 5 }
+                        }).addTo(map);
+
+                        // Fit the map to route bounds
+                        map.fitBounds(routeLayer.getBounds());
+                    } else {
+                        alert('No route found. Please try again.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching route:', error);
+                    alert('An error occurred while fetching the route.');
+                });
+        }
+
+        // Handle form submission
+        document.getElementById('routeForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const start = document.getElementById('start').value;
+            const end = document.getElementById('end').value;
+
+            try {
+                // Fetch coordinates for start and end locations
+                const startLatLng = await fetchLatLng(start);
+                const endLatLng = await fetchLatLng(end);
+
+                // Add markers for start and end locations
+                L.marker([startLatLng.lat, startLatLng.lng]).addTo(map).bindPopup("Start: " + start).openPopup();
+                L.marker([endLatLng.lat, endLatLng.lng]).addTo(map).bindPopup("End: " + end).openPopup();
+
+                // Fetch and display the route
+                fetchRoute(startLatLng, endLatLng);
+            } catch (error) {
+                alert(error.message);
+            }
+        });
+
+        // Initialize the map when the page loads
+        window.onload = initMap;
+    </script>  
+</body>
+</html>

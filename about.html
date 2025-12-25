@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather - Trekking Adventure</title>
+    <link rel="stylesheet" href='/static/style.css'>
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,600,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"> 
+</head>
+<body>
+    <section class="sub-header">
+        <nav>
+            <a href="index.html"><img src="/static/images/logo.jpeg"></a>
+            <div class="nav-links" id="navLinks">  
+                <i class="fa fa-close" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="weather.html">WEATHER</a></li>
+                    <li><a href="course.html">ROUTE MAPS</a></li>
+                    <li><a href="blog.html">CHECKLISTS AND EMERGENCY CONTACTS</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>   
+        <h1>Weather for Your Trekking Adventures</h1>
+    </section>
+
+    <!------- Weather Feature -------->
+    <section class="weather-section">
+        <div class="container">
+            <h2>Get Current Weather Conditions</h2>
+            <p>Enter your trekking location to check the current weather. Stay prepared and make the most of your outdoor adventures!</p>
+            <input type="text" id="location" placeholder="Enter a trekking location" required>
+            <button id="getWeatherBtn">Get Weather</button>
+            <div id="weatherResult"></div>
+        </div>
+    </section>
+
+    <!------- About Us Content -------->
+    <section class="about-us">
+        <div class="row">
+            <div class="about-col">
+                <h1>About Our Trekking Community</h1>     
+                <p>We are dedicated to providing trekking enthusiasts with the resources and information needed for safe and memorable outdoor experiences. Join us in exploring the beauty of nature and discovering new trails!</p>
+                <a href="https://www.youtube.com/c/EasyTutorialsVideo?sub_confirmation=1" class="hero-btn red-btn">EXPLORE NOW</a>
+            </div>
+            <div class="about-col">
+                <img src="/static/images/about.jpg" alt="Trekking Adventure">
+            </div>
+        </div>    
+    </section>
+    
+    <!-------- Footer ---------->
+
+    <section class="footer">
+        <h4>About Us</h4>
+        <p>Our mission is to inspire and equip adventurers with essential tools and information for safe trekking. Join our community and explore breathtaking trails with confidence!</p>
+        <div class="icons">
+            <i class="fa fa-facebook"></i>
+            <i class="fa fa-twitter"></i>
+            <i class="fa fa-instagram"></i>
+            <i class="fa fa-linkedin"></i>
+        </div>
+    </section>    
+    <!----JavaScript for toggle menu---->
+    <script>
+        var navLinks = document.getElementById("navLinks");
+        function showMenu() {
+            navLinks.style.right = "0";   
+        }
+        function hideMenu() {
+            navLinks.style.right = "-200px";
+        }
+    </script>
+    <!----JavaScript for Weather Feature---->
+    <script>
+        document.getElementById('getWeatherBtn').addEventListener('click', function() {
+            const location = document.getElementById('location').value;
+            const apiKey = 'e9cde63f49d6b4462321b9ddc952434d';
+            const url = `https://api.openweathermap.org/data/2.5/weather?q=${location}&appid=${apiKey}&units=metric`;
+
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Location not found');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    const weatherInfo = `
+                        <h2>Weather in ${data.name}</h2>
+                        <p>Temperature: ${data.main.temp} °C</p>
+                        <p>Condition: ${data.weather[0].description}</p>
+                        <p>Wind Speed: ${data.wind.speed} m/s</p>
+                    `;
+                    document.getElementById('weatherResult').innerHTML = weatherInfo;
+                })
+                .catch(error => {
+                    document.getElementById('weatherResult').innerHTML = `<p>${error.message}</p>`;
+                });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trekking Checklist and Emergency Contacts</title>
+    <link rel="stylesheet" href='/static/style.css'>
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,600,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"> 
+    <style>
+        .checklist {
+            margin: 20px 0;
+        }
+
+        .checklist h3 {
+            margin-bottom: 10px;
+        }
+
+        .checklist ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+
+        .checklist ul li {
+            margin: 5px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #35424a;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <section class="sub-header">
+        <nav>
+            <a href="index.html"><img src="/static/images/logo.jpeg"></a>
+            <div class="nav-links" id="navLinks">  
+                <i class="fa fa-close" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">WEATHER</a></li>
+                    <li><a href="course.html">ROUTE MAPS</a></li>
+                    <li><a href="blog.html">CHECKLISTS AND EMERGENCY CONTACTS</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>
+        <h1>Checklist And Emergency Contacts</h1>
+    </section>
+    
+    <section class="blog-content">
+        <div class="row">
+            <div class="blog-left">
+                <h2>Trekking Checklist</h2>
+                <div class="checklist">
+                    <h3>Essential Items to Carry:</h3>
+                    <ul>
+                        <li>Backpack</li>
+                        <li>Water bottles or hydration system</li>
+                        <li>First-aid kit</li>
+                        <li>Navigation tools (map, compass, GPS)</li>
+                        <li>Clothing appropriate for weather conditions</li>
+                        <li>Comfortable trekking shoes</li>
+                        <li>Food/snacks (energy bars, fruits)</li>
+                        <li>Headlamp/flashlight</li>
+                        <li>Multi-tool or knife</li>
+                        <li>Emergency whistle</li>
+                        <li>Sunscreen and lip balm</li>
+                        <li>Insect repellent</li>
+                        <li>Personal identification</li>
+                    </ul>
+                </div>
+
+                <h2>Trekking Places in India</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Place</th>
+                            <th>Location</th>
+                            <th>Local Police Station</th>
+                            <th>Local Ambulance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Roopkund Trek</td>
+                            <td>Uttarakhand</td>
+                            <td>Roopkund Police: +91 135-2434620</td>
+                            <td>Uttarakhand Ambulance: +91 108</td>
+                        </tr>
+                        <tr>
+                            <td>Chadar Trek</td>
+                            <td>Ladakh</td>
+                            <td>Leh Police: +91 1982-252088</td>
+                            <td>Ladakh Ambulance: +91 102</td>
+                        </tr>
+                        <tr>
+                            <td>Kedarkantha Trek</td>
+                            <td>Uttarakhand</td>
+                            <td>Sankri Police: +91 135-2724510</td>
+                            <td>Uttarakhand Ambulance: +91 108</td>
+                        </tr>
+                        <tr>
+                            <td>Valley of Flowers</td>
+                            <td>Uttarakhand</td>
+                            <td>Joshimath Police: +91 1389-222221</td>
+                            <td>Uttarakhand Ambulance: +91 108</td>
+                        </tr>
+                        <tr>
+                            <td>Hampta Pass</td>
+                            <td>Himachal Pradesh</td>
+                            <td>Manali Police: +91 1902-252326</td>
+                            <td>Himachal Ambulance: +91 102</td>
+                        </tr>
+                        <tr>
+                            <td>Gokyo Lakes Trek</td>
+                            <td>Nepal</td>
+                            <td>Gokyo Police: +977 1-4700586</td>
+                            <td>Nepal Ambulance: +977 102</td>
+                        </tr>
+                        <tr>
+                            <td>Stok Kangri Trek</td>
+                            <td>Ladakh</td>
+                            <td>Stok Police: +91 1982-256789</td>
+                            <td>Ladakh Ambulance: +91 102</td>
+                        </tr>
+                        <tr>
+                            <td>Chopta Tungnath Trek</td>
+                            <td>Uttarakhand</td>
+                            <td>Ukhimath Police: +91 1384-227458</td>
+                            <td>Uttarakhand Ambulance: +91 108</td>
+                        </tr>
+                        <tr>
+                            <td>Markha Valley Trek</td>
+                            <td>Ladakh</td>
+                            <td>Leh Police: +91 1982-252088</td>
+                            <td>Ladakh Ambulance: +91 102</td>
+                        </tr>
+                        <tr>
+                            <td>Sandakphu Trek</td>
+                            <td>West Bengal</td>
+                            <td>Darjeeling Police: +91 354-2254366</td>
+                            <td>WB Ambulance: +91 102</td>
+                        </tr>
+                        <tr>
+                            <td>Tawang Trek</td>
+                            <td>Arunachal Pradesh</td>
+                            <td>Tawang Police: +91 378-222452</td>
+                            <td>AP Ambulance: +91 102</td>
+                        </tr>
+                        <tr>
+                            <td>Triund Trek</td>
+                            <td>Himachal Pradesh</td>
+                            <td>Dharamshala Police: +91 1892-224700</td>
+                            <td>HP Ambulance: +91 102</td>
+                        </tr>
+                        <tr>
+                            <td>Meghalaya Trek</td>
+                            <td>Meghalaya</td>
+                            <td>Shillong Police: +91 364-2224282</td>
+                            <td>Meghalaya Ambulance: +91 102</td>
+                        </tr>
+                        <tr>
+                            <td>Bhaderwah Trek</td>
+                            <td>Jammu & Kashmir</td>
+                            <td>Bhaderwah Police: +91 1997-244011</td>
+                            <td>J&K Ambulance: +91 102</td>
+                        </tr>
+                        <tr>
+                            <td>Parvati Valley Trek</td>
+                            <td>Himachal Pradesh</td>
+                            <td>Kullu Police: +91 1902-222876</td>
+                            <td>HP Ambulance: +91 102</td>
+                        </tr>
+                        <tr>
+                            <td>Sar Pass Trek</td>
+                            <td>Himachal Pradesh</td>
+                            <td>Kasol Police: +91 1902-252456</td>
+                            <td>HP Ambulance: +91 102</td>
+                        </tr>
+                        <tr>
+                            <td>Kanchenjunga Base Camp</td>
+                            <td>Sikkim</td>
+                            <td>Mangan Police: +91 3592-234567</td>
+                            <td>Sikkim Ambulance: +91 102</td>
+                        </tr>
+                        <tr>
+                            <td>Brahmatal Trek</td>
+                            <td>Uttarakhand</td>
+                            <td>Tharali Police: +91 1371-226789</td>
+                            <td>UK Ambulance: +91 108</td>
+                        </tr>
+                        <tr>
+                            <td>Pin Parvati Pass</td>
+                            <td>Himachal Pradesh</td>
+                            <td>Kullu Police: +91 1902-222876</td>
+                            <td>HP Ambulance: +91 102</td>
+                        </tr>
+                        <tr>
+                            <td>Nanda Devi Trek</td>
+                            <td>Uttarakhand</td>
+                            <td>Munsiari Police: +91 5964-222209</td>
+                            <td>UK Ambulance: +91 108</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="comment-box">
+                    <h3>Leave a comment</h3>
+                    <form class="comment-form">
+                        <input type="text" placeholder="Enter Name" required>
+                        <input type="email" placeholder="Enter email" required>
+                        <textarea rows="5" placeholder="Your Comment" required></textarea>
+                        <button type="submit" class="hero-btn red-btn">POST COMMENT</button>
+                    </form>
+                </div>
+            </div>
+                
+            <div class="blog-right">
+                <!-- Add additional content if needed -->
+            </div> 
+        </div>
+    </section>
+    
+    <section class="footer">
+        <h4>About Us</h4>
+        
+        <div class="icons">
+            <i class="fa fa-facebook"></i>
+            <i class="fa fa-twitter"></i>
+            <i class="fa fa-instagram"></i>
+            <i class="fa fa-linkedin"></i>
+        </div>
+        
+    </section>    
+
+    <script>
+        var navLinks = document.getElementById("navLinks");
+
+        function showMenu() {
+            navLinks.style.right = "0";
+        }
+
+        function hideMenu() {
+            navLinks.style.right = "-200px";
+        }
+    </script> 
+</body>
+</html>
